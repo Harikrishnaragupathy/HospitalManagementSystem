@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Patients</title>
+    <link rel="stylesheet" href="StylesPatient.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar (exact same as billing page) -->
+    <aside class="sidebar">
+        <h1 class="logo">🏥 HMS</h1>
+        <ul>
+            <li onclick="MainForm()">Dashboard</li>
+            <li class="active">Patients</li>
+            <li>Doctors</li>
+            <li>Appointments</li>
+            <li onclick="Billing()">Billing</li>
+            <li>Reports</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="billing-header">
+            <h1>Patient Management</h1>
+            <p id="welcomeText"></p>
+        </header>
+
+        <!-- Patient Creation Form -->
+        <section class="card">
+            <h2>Add New Patient</h2>
+            <div class="grid">
+                <input type="text" id="patientName" placeholder="Patient Name">
+                <input type="number" id="patientAge" placeholder="Age">
+                <select id="patientGender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="text" id="patientPhone" placeholder="Phone">
+                <input type="text" id="patientAddress" placeholder="Address">
+            </div>
+            <button class="btn" id="addPatientBtn">Add Patient</button>
+        </section>
+
+        <!-- Search Table -->
+        <section class="card">
+            <h2>Patient List</h2>
+            <input type="text" id="searchInput" placeholder="Search by Name, Phone, or Address" style="padding:11px; width:100%; margin-bottom:15px; border-radius:8px; border:1px solid #ccc;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="patientTable">
+                    <!-- Patient rows will appear here -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    // Session management
+    /* function logout() { localStorage.clear(); window.location.href="Login.html"; } */
+    function MainForm() { window.location.href="Main.html"; }
+    function Billing() { window.location.href="billing.html"; }
+
+   /*  const username = localStorage.getItem("username");
+    const role = localStorage.getItem("role"); */
+
+    /* if(!username || !role) window.location.href="Login.html";
+    else document.getElementById("welcomeText").innerText = `Welcome, ${role} (${username})`; */
+
+    // Patient management
+    let patients = [];
+
+    const addPatientBtn = document.getElementById('addPatientBtn');
+    const patientTable = document.getElementById('patientTable');
+    const searchInput = document.getElementById('searchInput');
+
+    addPatientBtn.addEventListener('click', () => {
+        const name = document.getElementById('patientName').value.trim();
+        const age = document.getElementById('patientAge').value;
+        const gender = document.getElementById('patientGender').value;
+        const phone = document.getElementById('patientPhone').value.trim();
+        const address = document.getElementById('patientAddress').value.trim();
+
+        if(!name || !age || !gender || !phone || !address) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        patients.push({name, age, gender, phone, address});
+        renderPatients();
+
+        // Clear form
+        document.getElementById('patientName').value = '';
+        document.getElementById('patientAge').value = '';
+        document.getElementById('patientGender').value = '';
+        document.getElementById('patientPhone').value = '';
+        document.getElementById('patientAddress').value = '';
+    });
+
+    function renderPatients() {
+        patientTable.innerHTML = '';
+        patients.forEach((p, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${p.name}</td>
+                <td>${p.age}</td>
+                <td>${p.gender}</td>
+                <td>${p.phone}</td>
+                <td>${p.address}</td>
+                <td><button onclick="deletePatient(${index})" class="btn" style="background:#ff4d4d;">Delete</button></td>
+            `;
+            patientTable.appendChild(row);
+        });
+    }
+
+    function deletePatient(index) {
+        patients.splice(index,1);
+        renderPatients();
+    }
+
+    // Search functionality
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+        patientTable.innerHTML = '';
+        patients.filter(p => 
+            p.name.toLowerCase().includes(query) ||
+            p.phone.toLowerCase().includes(query) ||
+            p.address.toLowerCase().includes(query)
+        ).forEach((p,index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${p.name}</td>
+                <td>${p.age}</td>
+                <td>${p.gender}</td>
+                <td>${p.phone}</td>
+                <td>${p.address}</td>
+                <td><button onclick="deletePatient(${index})" class="btn" style="background:#ff4d4d;">Delete</button></td>
+            `;
+            patientTable.appendChild(row);
+        });
+    });
+</script>
+
+</body>
+</html>

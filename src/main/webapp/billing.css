@@ -1,0 +1,207 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body {
+    background: #f4f7fc;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0f4c81, #1d5fd3);
+    color: white;
+    padding: 25px 20px;
+}
+
+/* LOGO */
+.sidebar h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+}
+
+.sidebar h1::after {
+    content: "Hospital Management Software";
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+/* MENU */
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+    background: rgba(255,255,255,0.18);
+    transform: translateX(5px);
+}
+
+/* LOGOUT */
+.sidebar ul li:last-child {
+    margin-top: 40px;
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    font-weight: 500;
+}
+
+.sidebar ul li:last-child:hover {
+    background: #ff4d4d;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    padding: 25px;
+}
+
+/* BILLING HEADER */
+.billing-header {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.billing-header h1 {
+    font-size: 26px;
+    color: #333;
+}
+
+.billing-header p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+/* CARD TITLE */
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: #333;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.grid input {
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    background: #f1f5fb;
+    padding: 14px;
+    font-size: 14px;
+    text-align: left;
+}
+
+table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+table input {
+    width: 100%;
+    padding: 9px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+table tr:hover {
+    background: #f9fbff;
+}
+
+/* SUMMARY */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #555;
+}
+
+.summary-row.total {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d5fd3;
+    margin-top: 15px;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 13px;
+    background: #1d5fd3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #174db3;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+}

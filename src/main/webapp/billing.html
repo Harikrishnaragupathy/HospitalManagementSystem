@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Billing</title>
+    <link rel="stylesheet" href="StylesPatient.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="logo">🏥 HMS</h1>
+        <ul>
+            <li onclick="MainForm()">Dashboard</li>
+            <li onclick="patients()">Patients</li>
+            <li>Doctors</li>
+            <li>Appointments</li>
+            <li class="active">Billing</li>
+            <li>Reports</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="billing-header">
+            <h1>Hospital Billing</h1>
+            <p id="welcomeText"></p>
+        </header>
+
+        <!-- Patient Info -->
+        <section class="card">
+            <h2>Patient Details</h2>
+            <div class="grid">
+                <input type="text" placeholder="Patient Name">
+                <input type="text" placeholder="Patient ID">
+                <input type="date">
+                <input type="text" placeholder="Doctor Name">
+            </div>
+        </section>
+
+        <!-- Charges -->
+        <section class="card">
+            <h2>Charges and Fees</h2>
+            <table>
+                <tr>
+                    <th>Description</th>
+                    <th>Amount (₹)</th>
+                </tr>
+                <tr>
+                    <td>Doctor Consultation</td>
+                    <td><input type="number" placeholder="₹"></td>
+                </tr>
+                <tr>
+                    <td>Room Charges</td>
+                    <td><input type="number" placeholder="₹"></td>
+                </tr>
+                <tr>
+                    <td>Lab Tests</td>
+                    <td><input type="number" placeholder="₹"></td>
+                </tr>
+                <tr>
+                    <td>Medicines</td>
+                    <td><input type="number" placeholder="₹"></td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Summary -->
+        <section class="card summary">
+            <h2>Billing Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹ 0.00</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (5%)</span>
+                <span>₹ 0.00</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total Amount</span>
+                <span>₹ 0.00</span>
+            </div>
+
+            <button class="btn">Generate Bill</button>
+        </section>
+
+    </main>
+</div>
+
+<script>
+   /*  function logout() {
+        localStorage.clear();
+        window.location.href = "Login.html";
+    } */
+    function MainForm() {
+         window.location.href = "Main.html";
+    }
+    function patients() {
+        window.location.href = "Patients.html";
+    }
+
+   /*  const username = localStorage.getItem("username");
+    const role = localStorage.getItem("role"); */
+
+   /*  if (!username || !role) {
+        window.location.href = "Login.html";
+    } else {
+        document.getElementById("welcomeText").innerText =
+            `Welcome, ${role} (${username})`;
+    } */
+</script>
+
+</body>
+</html>

@@ -1,0 +1,482 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body {
+    background: #f4f7fc;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0f4c81, #1d5fd3);
+    color: white;
+    padding: 25px 20px;
+}
+
+/* LOGO */
+.sidebar h1,
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+}
+
+.sidebar h1::after {
+    content: "Hospital Management Software";
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+/* MENU */
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+    background: rgba(255,255,255,0.18);
+    transform: translateX(5px);
+}
+
+/* LOGOUT */
+.sidebar ul li:last-child {
+    margin-top: 40px;
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    font-weight: 500;
+}
+
+.sidebar ul li:last-child:hover {
+    background: #ff4d4d;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    padding: 25px;
+}
+
+/* HEADER */
+.billing-header {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.billing-header h1 {
+    font-size: 26px;
+    color: #333;
+}
+
+.billing-header p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+/* CARD TITLE */
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: #333;
+}
+
+/* GRID FORM */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.grid input,
+.grid select {
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.grid input:focus,
+.grid select:focus {
+    border-color: #1d5fd3;
+    box-shadow: 0 0 6px rgba(29,95,211,0.3);
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    background: #1abc9c;
+    padding: 14px;
+    font-size: 14px;
+    text-align: left;
+}
+
+table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+table input {
+    width: 100%;
+    padding: 9px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+table tr:hover {
+    background: #f9fbff;
+}
+
+/* SEARCH INPUT */
+#searchInput {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#searchInput:focus {
+    border-color: #1d5fd3;
+    box-shadow: 0 0 6px rgba(29,95,211,0.3);
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #1d5fd3;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #174db3;
+    transform: translateY(-2px);
+}
+
+/* DELETE BUTTON */
+.btn.delete {
+    background: #ff4d4d;
+}
+
+.btn.delete:hover {
+    background: #e60000;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #2c3e50;
+    min-height: 100vh;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 12px;
+    margin: 5px 0;
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+.sidebar ul li.active,
+.sidebar ul li:hover {
+    background: #1abc9c;
+    border-radius: 6px;
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Form Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #1abc9c;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #16a085;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: #1abc9c;
+   /*  color: white; */
+}
+table tr {
+    background: white;
+}
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    min-width: 180px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+table th {
+  background: #1abc9c;
+}
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    min-width: 150px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+table th {
+    background: #1abc9c;
+    color: white;
+}
+.permission-box
+{
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-top:10px;
+}
+
+/* TOGGLE */
+
+.toggle
+{
+display:flex;
+align-items:center;
+cursor:pointer;
+gap:10px;
+font-size:15px;
+}
+
+/* HIDE DEFAULT */
+
+.toggle input
+{
+display:none;
+}
+
+/* SLIDER */
+
+.slider
+{
+width:45px;
+height:22px;
+background:#ccc;
+border-radius:30px;
+position:relative;
+transition:0.3s;
+}
+
+/* CIRCLE */
+
+.slider:before
+{
+content:"";
+width:18px;
+height:18px;
+background:white;
+border-radius:50%;
+position:absolute;
+top:2px;
+left:3px;
+transition:0.3s;
+box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* CHECKED */
+
+.toggle input:checked + .slider
+{
+background:#4CAF50;
+}
+
+/* MOVE CIRCLE */
+
+.toggle input:checked + .slider:before
+{
+transform:translateX(22px);
+}
+
+/* LABEL TEXT */
+
+.label-text
+{
+font-weight:500;
+}
+
+/* CLEAR BUTTON */
+
+.btn.clear{
+background:#6c757d;
+margin-left:10px;
+}
+
+.btn.clear:hover{
+background:#5a6268;
+}
+/* HIDE ID COLUMN */
+
+table th:first-child,
+table td:first-child {
+    display: none;
+}
+

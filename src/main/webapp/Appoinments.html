@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Appointments</title>
+    <link rel="stylesheet" href="StylesPatient.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="logo">🏥 HMS</h1>
+        <ul>
+            <li onclick="MainForm()">Dashboard</li>
+            <li onclick="Patients()">Patients</li>
+            <li>Doctors</li>
+            <li class="active">Appointments</li>
+            <li onclick="Billing()">Billing</li>
+            <li>Reports</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="billing-header">
+            <h1>Appointment Management</h1>
+            <p id="welcomeText"></p>
+        </header>
+
+        <!-- Appointment Form -->
+        <section class="card">
+            <h2>Book New Appointment</h2>
+            <div class="grid">
+                <input type="text" id="patientName" placeholder="Patient Name">
+                <input type="text" id="doctorName" placeholder="Doctor Name">
+                <input type="date" id="appointmentDate">
+                <input type="time" id="appointmentTime">
+                <select id="status">
+                    <option value="">Select Status</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <button class="btn" id="addAppointmentBtn">Book Appointment</button>
+        </section>
+
+        <!-- Appointment List -->
+        <section class="card">
+            <h2>Appointment List</h2>
+            <input type="text" id="searchInput" placeholder="Search by Patient or Doctor">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentTable"></tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+<script>
+
+    // Navigation
+    function logout() { localStorage.clear(); window.location.href="Login.html"; }
+    function MainForm() { window.location.href="Main.html"; }
+    function Billing() { window.location.href="billing.html"; }
+    function Patients() { window.location.href="patients.html"; }
+
+    const username = localStorage.getItem("username");
+    const role = localStorage.getItem("role");
+
+  /*   if(!username || !role) window.location.href="Login.html";
+    else document.getElementById("welcomeText").innerText = `Welcome, ${role} (${username})`; */
+
+    // Appointment Data
+    let appointments = [];
+
+    const addBtn = document.getElementById('addAppointmentBtn');
+    const table = document.getElementById('appointmentTable');
+    const searchInput = document.getElementById('searchInput');
+
+    addBtn.addEventListener('click', () => {
+        const patient = document.getElementById('patientName').value.trim();
+        const doctor = document.getElementById('doctorName').value.trim();
+        const date = document.getElementById('appointmentDate').value;
+        const time = document.getElementById('appointmentTime').value;
+        const status = document.getElementById('status').value;
+
+        if(!patient || !doctor || !date || !time || !status){
+            alert("Please fill all fields");
+            return;
+        }
+
+        appointments.push({patient, doctor, date, time, status});
+        renderAppointments();
+
+        document.getElementById('patientName').value = '';
+        document.getElementById('doctorName').value = '';
+        document.getElementById('appointmentDate').value = '';
+        document.getElementById('appointmentTime').value = '';
+        document.getElementById('status').value = '';
+    });
+
+    function renderAppointments(){
+        table.innerHTML = '';
+        appointments.forEach((a,index)=>{
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${a.patient}</td>
+                <td>${a.doctor}</td>
+                <td>${a.date}</td>
+                <td>${a.time}</td>
+                <td>${a.status}</td>
+                <td>
+                    <button onclick="deleteAppointment(${index})" 
+                        class="btn" 
+                        style="background:#ff4d4d;">Delete</button>
+                </td>
+            `;
+            table.appendChild(row);
+        });
+    }
+
+    function deleteAppointment(index){
+        appointments.splice(index,1);
+        renderAppointments();
+    }
+
+    // Search
+    searchInput.addEventListener('input', ()=>{
+        const query = searchInput.value.toLowerCase();
+        table.innerHTML = '';
+
+        appointments.forEach((a,index)=>{
+            if(
+                a.patient.toLowerCase().includes(query) ||
+                a.doctor.toLowerCase().includes(query)
+            ){
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${a.patient}</td>
+                    <td>${a.doctor}</td>
+                    <td>${a.date}</td>
+                    <td>${a.time}</td>
+                    <td>${a.status}</td>
+                    <td>
+                        <button onclick="deleteAppointment(${index})" 
+                            class="btn" 
+                            style="background:#ff4d4d;">Delete</button>
+                    </td>
+                `;
+                table.appendChild(row);
+            }
+        });
+    });
+
+</script>
+
+</body>
+</html>

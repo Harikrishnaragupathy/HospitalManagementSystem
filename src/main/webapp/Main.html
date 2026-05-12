@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <aside class="sidebar">
+        <h1>🏥 HMS</h1>
+        <ul>
+            <li>Dashboard</li>
+            <li onclick="patients()">Patients</li>
+            <li>Doctors</li>
+            <li>Appointments</li>
+            <li onclick="Billing()">Billing</li>
+            <li>Reports</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </aside>
+    
+    <main class="main">
+        <header>
+            <h1>Dashboard</h1>
+            <p id="welcomeText"></p>
+        </header>
+
+        <!-- Cards -->
+        <section class="cards">
+            <div class="card">
+                <h3>Total Patients</h3>
+                <p>1240</p>
+            </div>
+            <div class="card">
+                <h3>Doctors</h3>
+                <p>45</p>
+            </div>
+            <div class="card">
+                <h3>Appointments</h3>
+                <p>120</p>
+            </div>
+            <div class="card">
+                <h3>Revenue</h3>
+                <p>₹ 3,20,000</p>
+            </div>
+        </section>
+
+        <!-- Table -->
+        <section class="table-section">
+            <h2>Today's Appointments</h2>
+            <table>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Ravi Kumar</td>
+                    <td>Dr. Smith</td>
+                    <td>10:00 AM</td>
+                    <td>Confirmed</td>
+                </tr>
+                <tr>
+                    <td>Anita</td>
+                    <td>Dr. John</td>
+                    <td>11:30 AM</td>
+                    <td>Pending</td>
+                </tr>
+            </table>
+        </section>
+    </main>
+</div>
+
+</body>
+<script>
+    function logout() {
+        // (Optional) Clear session or token
+        localStorage.clear();
+
+        window.location.href = "Loginform.jsp";
+        
+    }
+    function Billing() {
+        window.location.href = "billing.html";
+    }
+    function patients() {
+        window.location.href = "Patients.html";
+    }
+
+</script>
+
+</html>

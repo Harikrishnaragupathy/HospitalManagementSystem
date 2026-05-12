@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HMS Login</title>
+    <link rel="stylesheet" href="Styles2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-body">
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fa-solid fa-hospital"></i>
+            <h2>Hospital Management System</h2>
+            <p>Please login to your account</p>
+        </div>
+
+        <form onsubmit="login(event)">
+            <div class="input-box">
+                <i class="fa fa-user"></i>
+               <input type="text" id="username" placeholder="Username" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa fa-lock"></i>
+                <input type="password" placeholder="Password" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa fa-user-shield"></i>
+        <select id="role" required>
+    <option value="">Select Role</option>
+    <option>Admin</option>
+    <option>Doctor</option>
+    <option>Receptionist</option>
+    <option>Patient</option>
+</select>
+
+            </div>
+
+            <button class="login-btn">Login</button>
+        </form>
+
+        <div class="login-footer">
+            <a href="#">Forgot Password?</a>
+            <p>© 2026 HMS</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function login(event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const role = document.getElementById("role").value;
+
+        // Save login info
+        localStorage.setItem("username", username);
+        localStorage.setItem("role", role);
+
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* BODY */
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#2c3e50,#1abc9c);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* FLOATING BACKGROUND SHAPES */
+
+body::before,
+body::after{
+
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+border-radius:50%;
+background:rgba(255,255,255,0.05);
+animation:float 10s infinite ease-in-out;
+
+}
+
+body::before{
+top:-120px;
+left:-120px;
+}
+
+body::after{
+bottom:-120px;
+right:-120px;
+animation-delay:4s;
+}
+
+@keyframes float{
+
+0%{transform:translateY(0px)}
+50%{transform:translateY(-30px)}
+100%{transform:translateY(0px)}
+
+}
+
+/* MAIN CONTAINER */
+
+.login-container{
+width:900px;
+height:520px;
+display:flex;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+animation:fadeIn 1s ease;
+}
+
+/* LEFT PANEL */
+
+.login-left{
+flex:1;
+background:#2c3e50;
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+padding:40px;
+}
+
+.logo i{
+font-size:65px;
+color:#1abc9c;
+animation:pulse 2s infinite;
+}
+
+.logo h1{
+margin-top:10px;
+font-size:30px;
+letter-spacing:2px;
+}
+
+.login-left h2{
+margin-top:15px;
+font-size:24px;
+}
+
+.login-left p{
+margin-top:10px;
+font-size:14px;
+opacity:0.8;
+}
+
+/* FLOATING CIRCLES */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:#1abc9c;
+opacity:0.15;
+animation:circleMove 8s infinite ease-in-out;
+}
+
+.c1{
+width:120px;
+height:120px;
+top:40px;
+left:40px;
+}
+
+.c2{
+width:180px;
+height:180px;
+bottom:40px;
+right:40px;
+animation-delay:3s;
+}
+
+@keyframes circleMove{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-25px)}
+100%{transform:translateY(0)}
+
+}
+
+/* RIGHT PANEL */
+
+.login-right{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(8px);
+}
+
+/* LOGIN CARD */
+
+.login-card{
+width:320px;
+animation:slideUp 1s ease;
+}
+
+.login-card h2{
+text-align:center;
+margin-bottom:20px;
+color:#2c3e50;
+}
+
+/* INPUT */
+
+.input-group{
+display:flex;
+align-items:center;
+background:#f4f7fc;
+border-radius:8px;
+margin-bottom:16px;
+padding:12px;
+border:1px solid transparent;
+transition:0.3s;
+}
+
+.input-group i{
+color:#1abc9c;
+margin-right:10px;
+}
+
+.input-group input,
+.input-group select{
+
+border:none;
+background:transparent;
+outline:none;
+width:100%;
+font-size:14px;
+
+}
+
+/* INPUT FOCUS EFFECT */
+
+.input-group:focus-within{
+
+border-color:#1abc9c;
+box-shadow:0 0 10px rgba(26,188,156,0.5);
+transform:scale(1.02);
+
+}
+
+/* LOGIN BUTTON */
+
+.login-btn{
+
+width:100%;
+padding:12px;
+
+background:#1abc9c;
+
+border:none;
+
+border-radius:8px;
+
+font-size:16px;
+
+color:white;
+
+cursor:pointer;
+
+transition:0.3s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.login-btn:hover{
+
+background:#16a085;
+
+transform:translateY(-2px);
+
+box-shadow:0 8px 18px rgba(0,0,0,0.25);
+
+}
+
+/* BUTTON RIPPLE */
+
+.login-btn::after{
+
+content:"";
+
+position:absolute;
+
+width:0;
+
+height:0;
+
+background:rgba(255,255,255,0.4);
+
+border-radius:50%;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+transition:0.6s;
+
+}
+
+.login-btn:active::after{
+
+width:300px;
+
+height:300px;
+
+opacity:0;
+
+}
+
+/* FOOTER */
+
+.login-footer{
+text-align:center;
+margin-top:18px;
+}
+
+.login-footer a{
+color:#1abc9c;
+text-decoration:none;
+font-size:13px;
+}
+
+.login-footer p{
+margin-top:8px;
+font-size:12px;
+color:#777;
+}
+
+.error{
+color:red;
+font-size:13px;
+text-align:center;
+margin-bottom:10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:scale(0.95);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+@keyframes slideUp{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.login-container{
+flex-direction:column;
+width:95%;
+height:auto;
+}
+
+.login-left{
+display:none;
+}
+
+}
